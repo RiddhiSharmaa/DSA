@@ -11,18 +11,32 @@
  */
 class Solution {
 public:
-    int mini = INT_MAX;
-    void helper(TreeNode* root, int depth){
-        if (!root -> left && !root -> right){
-            mini = min(mini, depth);
-            return;
-        }
-        if (root -> left) helper(root -> left, depth+1);
-        if (root -> right) helper(root -> right, depth+1);
-    }
     int minDepth(TreeNode* root) {
         if (!root) return 0;
-        helper(root, 1);
-        return mini;
+        queue<TreeNode*>q;
+        int lvl = 0;
+        q.push(root);
+
+        while (!q.empty()){
+            int size = q.size();
+            lvl++;
+
+            for (int i = 0; i < size; i++){
+                TreeNode* node = q.front();
+                q.pop();
+                
+                if (!node -> left && !node -> right){
+                    return lvl;
+                } 
+                if (node -> left){
+                    q.push(node -> left);
+                } 
+                if (node -> right){
+                    q.push(node -> right);
+                }
+            }
+        }
+
+        return lvl;
     }
 };
